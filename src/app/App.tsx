@@ -6,6 +6,7 @@ import { AbilityCard } from "./components/AbilityCard";
 import { MoveCard } from "./components/MoveCard";
 import { TrainerCard } from "./components/TrainerCard";
 import { ApkInstructions } from "./components/ApkInstructions";
+import { UpdateInstructions } from "./components/UpdateInstructions";
 import { AbilityTooltip } from "./components/AbilityTooltip";
 import { MoveTooltip } from "./components/MoveTooltip";
 import {
@@ -20,7 +21,7 @@ import {
   TYPE_COLORS,
 } from "./data/index";
 
-type Tab = "species" | "abilities" | "moves" | "trainers" | "apk";
+type Tab = "species" | "abilities" | "moves" | "trainers" | "apk" | "update";
 type SortOption = "id" | "name" | "bst" | "hp" | "atk" | "def" | "spa" | "spd" | "spe";
 
 export default function App() {
@@ -255,6 +256,20 @@ export default function App() {
               >
                 📲 APK Instructions
               </button>
+              <button
+                onClick={() => {
+                  setActiveTab("update");
+                  setSearchQuery("");
+                  setShowMenu(false);
+                }}
+                className={`w-full text-left px-4 py-3 rounded-lg font-semibold transition-all ${
+                  activeTab === "update"
+                    ? "bg-teal-600 text-white shadow-md"
+                    : "hover:bg-gray-100 dark:hover:bg-gray-700"
+                }`}
+              >
+                🔄 Update Data
+              </button>
             </nav>
 
             <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
@@ -482,6 +497,12 @@ export default function App() {
             {activeTab === "apk" && (
               <div>
                 <ApkInstructions />
+              </div>
+            )}
+
+            {activeTab === "update" && (
+              <div>
+                <UpdateInstructions />
               </div>
             )}
           </main>

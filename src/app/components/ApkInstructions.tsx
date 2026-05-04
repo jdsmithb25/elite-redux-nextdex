@@ -15,13 +15,29 @@ export function ApkInstructions() {
       </div>
 
       {/* Important Alert */}
-      <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-lg">
+      <div className="bg-yellow-50 dark:bg-yellow-900/20 border-l-4 border-yellow-400 p-4 rounded-lg">
         <div className="flex items-start gap-3">
-          <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+          <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5 flex-shrink-0" />
           <div>
-            <h3 className="font-bold text-yellow-900">Important</h3>
-            <p className="text-yellow-800 text-sm mt-1">
+            <h3 className="font-bold text-yellow-900 dark:text-yellow-300">Important</h3>
+            <p className="text-yellow-800 dark:text-yellow-200 text-sm mt-1">
               This app works completely offline once installed. No internet connection required to browse Pokémon, abilities, or moves.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Deployed Version Alert */}
+      <div className="bg-green-50 dark:bg-green-900/20 border-l-4 border-green-400 p-4 rounded-lg">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
+          <div>
+            <h3 className="font-bold text-green-900 dark:text-green-300">✅ Already Deployed!</h3>
+            <p className="text-green-800 dark:text-green-200 text-sm mt-1">
+              This project is deployed to Vercel at: <code className="bg-green-100 dark:bg-green-900 px-2 py-1 rounded font-mono text-xs">https://elite-redux-nextdex.vercel.app</code>
+            </p>
+            <p className="text-green-800 dark:text-green-200 text-sm mt-2">
+              Just open that URL in Chrome on your Android device and install as PWA (Method 1 below)!
             </p>
           </div>
         </div>
